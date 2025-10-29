@@ -22,7 +22,7 @@ def index():
             'points': points
             })
         return redirect(url_for('index'))
-    return render_template('index.html', **game-state)
+    return render_template('index.html', **game_state)
 
 @app.route('/reset')
 def reset():
