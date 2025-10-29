@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>SkiBoSco – Skip-Bo Score Tracker</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+        <h1>SkiBoSco – Skip-Bo Score Tracker</h1>
+        <form method="POST">
+            <label>Winner: </label>
+            <select name="winner">
+                <option value= "0">Player One</option>
+                <option value= "1">Player Two</option>
+            </select>
+            <label>Number of loser's cards left: </label>
+            <input type="number" name="loser_cards" required>
+            <button type="submit">Add Points</button>
+        </form>
+        <a href="{{ urls_for('reset') }}">Reset Game</a>
+
+        <h2>Scores</h2>
+        <table>
+            <tr>
+                <th>Player One</th>
+                <th>Player Two</th>
+            </tr>
+            <tr>
+                <td>{{ scores[0] }}</td>
+                <td>{{ scores[1] }}</td>
+            </tr>
+        </table>
+
+        <h2>History</h2>
+        <table>
+            <tr>
+                <th>Round</th>
+                <th>Winner</th>
+                <th>Loser's Cards</th>
+                <th>Points</th>
+            </tr>
+            {% for round in history %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>Player {{ round.winner + 1 }}</td>
+                <td>{{ round.loser_cards }}</td>
+                <td>{{ round.points }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </body>
+</html>
